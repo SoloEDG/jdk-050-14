@@ -90,3 +90,35 @@ h2>svg,.column-heading>svg { color:#426f5a; flex-shrink:0; }
 @media(max-width:625px) { .lab { padding:0 10px; }.topbar { min-height:72px; margin-bottom:10px; }.brand-icon { width:35px; height:35px; }.brand { gap:7px; }h1 { font-size:18px; }.stage-state { padding:4px; }.workbench { grid-template-columns:1fr; }.stage { grid-row:1; }.controls { grid-row:2; }.analysis { grid-column:1; }.plate-meta .stats { margin-left:0; } }
 @media(max-width:390px) { .analysis { grid-template-columns:1fr; }.analysis .section + .section { border-top:1px solid var(--line); border-left:0; } }
 
+/* ---------------- 三维闭合磁通场 ---------------- */
+.volume-editor { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
+.vol-slices { display:flex; gap:5px; }
+.vol-slice { flex:1; font-size:10px; padding:6px 4px; white-space:nowrap; }
+.vol-slice[aria-pressed=true] { color:#fff; background:#356851; border-color:#356851; }
+.vol-hint { font-size:10px; color:var(--soft); line-height:1.5; margin:8px 0 10px; }
+.feas-banner { display:flex; align-items:flex-start; gap:7px; font-size:10.5px; line-height:1.45; border-radius:5px; padding:8px 9px; margin-bottom:8px; }
+.feas-banner.ok { background:#e2f1e8; color:#2c5d47; border:1px solid #b7d8c4; }
+.feas-banner.bad { background:#f7e7e2; color:#8a4534; border:1px solid #e3c0b4; }
+.feas-banner svg { flex-shrink:0; margin-top:1px; }
+.vol-warn { font-size:10px; color:#a4513a; margin-bottom:8px; line-height:1.45; }
+.conflict-list { list-style:none; margin:0 0 10px; padding:0; max-height:128px; overflow:auto; }
+.conflict-list li { display:flex; align-items:center; gap:6px; font-size:10px; padding:4px 5px; border:1px solid #e6d3cd; border-radius:4px; margin-bottom:4px; background:#fbf3f0; }
+.conflict-list li.frame { border-color:#e0cdb4; background:#faf2e7; }
+.conflict-list li span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.conflict-list li b { font-size:9.5px; color:#8a4534; flex-shrink:0; }
+.vol-sub { font-size:11.5px; color:#33574a; margin:13px 0 6px; display:flex; align-items:center; gap:5px; }
+.axis-tag { width:8px; height:8px; border-radius:2px; display:inline-block; margin-right:4px; flex-shrink:0; }
+.vol-balance { font-size:10px; margin:7px 0 0; color:var(--soft); }
+.vol-balance.ok b { color:#2c614d; }
+.vol-balance.bad b { color:#a4513a; }
+.flux-table { width:100%; border-collapse:collapse; font-size:9.5px; margin-top:6px; }
+.flux-table th { text-align:right; color:var(--soft); font-weight:500; padding:3px 4px; border-bottom:1px solid var(--line); }
+.flux-table th:first-child, .flux-table td:first-child { text-align:left; }
+.flux-table td { text-align:right; padding:3px 4px; border-bottom:1px solid #e7eeea; }
+.flux-table td:first-child { display:flex; align-items:center; }
+.vol-metrics { font-size:9px; color:var(--soft); line-height:1.6; margin:7px 0 8px; overflow-wrap:anywhere; }
+.vol-reset { width:100%; font-size:10.5px; padding:6px; display:flex; align-items:center; justify-content:center; gap:5px; }
+.plate-corner i.spinning { animation:vol-spin 0.8s linear infinite; }
+@keyframes vol-spin { from { transform:rotate(0); } to { transform:rotate(360deg); } }
+
+

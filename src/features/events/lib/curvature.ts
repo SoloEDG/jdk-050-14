@@ -1,13 +1,22 @@
 import { clamp, distance, WIDTH } from '../../../shared/geometry';
 import type { Charge, FieldConfig, Hit } from '../../../shared/types';
 
-export function measure(points: Hit[], field: FieldConfig): { charge: Charge; radius: number | null; confidence: number; merged: number } {
+/** 返回某点用于电荷判别的垂直场符号与幅值；volume 模式由外部注入三维采样。 */
+export function measure(
+  points: Hit[], field: FieldConfig,
+  fieldZAt?: (x: number, y: number) => number,
+): { charge: Charge; radius: number | null; confidence: number; merged: number } {
   const turns: number[] = [];
   for (let i = 0; i + 4 < points.length; i += 2) {
     const a = points[i], b = points[i + 2], c = points[i + 4];
     const denom = distance(a, b) * distance(b, c) * distance(a, c);
     if (denom < 100) continue;
     const curvature = 2 * ((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) / denom;
+    if (field.layout === 'volume') {
+      const bz = fieldZAt ? fieldZAt(b.x, b.y) : field.strength;
+      turns.push(curvature * Math.sign(bz || 1));
+      continue;
+    }
     const split = field.split * WIDTH;
     const fieldSign = field.layout === 'split' && b.x >= split ? -1 : 1;
     if (field.layout === 'split' && [a, c].some(point => (point.x >= split) !== (b.x >= split))) continue;
